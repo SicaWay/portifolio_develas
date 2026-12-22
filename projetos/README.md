@@ -1,0 +1,15 @@
+# Portfólio DevElas
+
+Plataforma web parceira do **DevElas**, desenvolvida em **Python** e **Django**, que funciona como uma vitrine de projetos das candidatas para recrutadoras e se conecta com a **Academia Develas**. 
+
+## Sobre o Projeto
+
+Na academia você estuda o que mercado de trabalho solicita e é pedido nas vagas cadastradas no DevElas, já no **Portfólio DevElas**, você comprova seus conhecimentos por meio de projetos publicados por área, gerando uma vitrine pública.
+
+- **Função:** Exibir uma vitrine de projetos com filtro por tecnologia (`?skill=`), páginas de detalhes com links de repositório/deploy e área administrativa para gerenciamento de portfólios e skills.
+- **Linguagens:** Python, HTML5, CSS3 e JavaScript.
+- **Framework e bibliotecas:** Django `6.1.4`, Pillow `13.0.0` (upload e exibição de imagens de capa) e Bootstrap `5.3`.
+
+## Diário de Bordo
+
+- **Etapa 1:** Criação da pasta `portfolio/`, configuração do ambiente virtual (`venv`), instalação do Django e do Pillow, criação do projeto `portfolio` e do app `projetos`. Configuração de `settings.py` , criação e migração dos models `Skill`, `PerfilDev`, `Projeto` e `EvidenciaMissao`, registro no Django Admin com miniatura da capa e criação da superusuária `coordenacao`. Configuração das rotas e views iniciais e criação dos templates `base.html`, `vitrine.html` e `detalhe.html`. *(Extra: aplicação do CSS personalizado em `projetos/static/projetos/portfolio.css` com a identidade visual oficial da DevElas.)*

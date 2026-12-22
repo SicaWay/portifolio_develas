@@ -1,0 +1,425 @@
+/* ==========================================================================
+   PORTFÓLIO / VITRINE DEVELAS — TEMA ESCURO (PADRÃO) E TEMA CLARO
+   Adaptado do tema.css oficial do ecossistema DevElas
+   ========================================================================== */
+:root {
+    /* --- Paleta de cores principal da identidade visual DevElas --- */
+    --brand-lime: #9FF24B;
+    --brand-violet: #200940;
+    --brand-pink: #F277D1;
+    --brand-cyan: #00F0FF;
+
+    /* --- Fundo da página e grade pontilhada/quadriculada (Tema Escuro) --- */
+    --bg-page: #0D031B;
+    --bg-grid-1: rgba(159, 242, 75, 0.14);
+    --bg-grid-2: rgba(242, 119, 209, 0.20);
+    --bg-line-1: rgba(242, 119, 209, 0.045);
+    --bg-line-2: rgba(0, 240, 255, 0.035);
+
+    /* --- Barra de navegação superior (Navbar) --- */
+    --nav-bg: #220E3F;
+    --nav-border: rgba(242, 119, 209, 0.30);
+
+    /* --- Fundos dos cards e superfícies --- */
+    --card-bg: rgba(26, 9, 52, 0.88);
+    --card-inner-bg: rgba(34, 13, 68, 0.65);
+
+    /* --- Tipografia e cores de destaque (Tema Escuro) --- */
+    --text-main: #FDF9FF;
+    --text-secondary: #D4C2E8;
+    --accent-lime: #9FF24B;
+    --accent-pink: #F277D1;
+
+    --border-card: rgba(242, 119, 209, 0.34);
+    --shadow-card: 0 18px 42px -10px rgba(0, 0, 0, 0.82), 0 0 26px -8px rgba(242, 119, 209, 0.22);
+    --shadow-hover: 0 22px 48px -10px rgba(0, 0, 0, 0.9), 0 0 30px -4px rgba(159, 242, 75, 0.30);
+
+    /* --- Botões principais --- */
+    --btn-bg: rgba(159, 242, 75, 0.14);
+    --btn-bg-hover: rgba(159, 242, 75, 0.24);
+    --btn-text: #9FF24B;
+    --btn-border: rgba(159, 242, 75, 0.55);
+    --btn-shadow: 0 6px 20px -4px rgba(159, 242, 75, 0.25);
+    --btn-shadow-hover: 0 10px 26px -4px rgba(159, 242, 75, 0.42);
+
+    /* --- Botões de filtro por Skill ("Todas", "Python", etc.) --- */
+    --chip-bg: rgba(34, 13, 68, 0.82);
+    --chip-text: #D4C2E8;
+    --chip-border: rgba(242, 119, 209, 0.30);
+
+    /* --- Badges (Skills, XP, Fonte e Compatibilidade) --- */
+    --badge-skill-bg: rgba(242, 119, 209, 0.16);
+    --badge-skill-text: #F277D1;
+    --badge-skill-border: rgba(242, 119, 209, 0.38);
+
+    --badge-xp-bg: rgba(159, 242, 75, 0.14);
+    --badge-xp-text: #9FF24B;
+    --badge-xp-border: rgba(159, 242, 75, 0.30);
+
+    --badge-danger-bg: rgba(242, 5, 135, 0.14);
+    --badge-danger-text: #FF7CBC;
+    --badge-danger-border: rgba(242, 5, 135, 0.50);
+
+    /* --- Cabeçalho do Perfil Público / Meu Portfólio --- */
+    --profile-grad: linear-gradient(135deg, #9FF24B 15%, #00F0FF 55%, #F277D1 95%);
+}
+
+/* ==========================================================================
+   SOBRESCRITA PARA O TEMA CLARO (LIGHT MODE) — FUNDOS EM #FFF5FA
+   ========================================================================== */
+[data-theme="light"] {
+    --bg-page: #FFF5FA;
+    --bg-grid-1: rgba(62, 120, 14, 0.08);
+    --bg-grid-2: rgba(242, 119, 209, 0.12);
+    --bg-line-1: rgba(62, 120, 14, 0.025);
+    --bg-line-2: rgba(62, 120, 14, 0.025);
+
+    --nav-bg: rgba(255, 245, 250, 0.92);
+    --nav-border: rgba(62, 120, 14, 0.10);
+
+    --card-bg: rgba(255, 245, 250, 0.95);
+    --card-inner-bg: #F4FAF2;
+
+    --text-main: #200940;
+    --text-secondary: #4A316B;
+    --accent-lime: #1C736D;
+    --accent-pink: #F20587;
+
+    --border-card: rgb(138, 0, 196);
+    --shadow-card: 0 14px 34px -10px rgba(62, 120, 14, 0.06), 0 4px 14px -4px rgba(62, 120, 14, 0.04);
+    --shadow-hover: 0 20px 42px -10px rgba(62, 120, 14, 0.10), 0 0 24px -4px rgba(159, 242, 75, 0.35);
+
+    --btn-bg: #F4FAF2;
+    --btn-bg-hover: #E6F4E2;
+    --btn-text: #1C736D;
+    --btn-border: rgba(0, 184, 117, 0.65);
+    --btn-shadow: 0 6px 20px -4px rgba(0, 184, 117, 0.22);
+    --btn-shadow-hover: 0 10px 26px -4px rgba(0, 184, 117, 0.35);
+
+    --chip-bg: #FFF5FA;
+    --chip-text: #200940;
+    --chip-border: rgba(242, 5, 135, 0.55);
+
+    --badge-skill-bg: rgba(242, 119, 209, 0.12);
+    --badge-skill-text: #F20587;
+    --badge-skill-border: rgba(242, 5, 135, 0.55);
+
+    --badge-xp-bg: #F4FAF2;
+    --badge-xp-text: #1C736D;
+    --badge-xp-border: rgb(0, 184, 117);
+
+    --badge-danger-bg: rgba(242, 5, 135, 0.08);
+    --badge-danger-text: #B8005F;
+    --badge-danger-border: rgba(242, 5, 135, 0.55);
+
+    --profile-grad: linear-gradient(135deg, #3E780E 0%, #8A00C4 60%, #F20587 100%);
+}
+
+/* ==========================================================================
+   ESTILOS GLOBAIS E LAYOUT BASE
+   ========================================================================== */
+body.develas-body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    background-image:
+        radial-gradient(circle at 12% 16%, var(--bg-grid-1) 0%, transparent 38%),
+        radial-gradient(circle at 88% 14%, var(--bg-grid-2) 0%, transparent 42%),
+        linear-gradient(var(--bg-line-1) 1px, transparent 1px),
+        linear-gradient(90deg, var(--bg-line-2) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+main {
+    flex: 1;
+}
+
+/* --- Navbar --- */
+.develas-navbar {
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--nav-border);
+    backdrop-filter: blur(10px);
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.develas-brand {
+    color: var(--text-main) !important;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+}
+
+.develas-brand span {
+    color: var(--accent-pink);
+}
+
+/* --- Switch de Tema Claro/Escuro (Sol e Lua SVG) --- */
+.theme-switch-wrapper {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.theme-icon-sun,
+.theme-icon-moon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.25s ease, transform 0.25s ease, filter 0.25s ease, opacity 0.25s ease;
+}
+
+/* Tema Claro: Sol rosa vibrante ativo + Lua lilás suave */
+[data-theme="light"] .theme-icon-sun {
+    color: #f466c4;
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 6px rgba(244, 102, 196, 0.55));
+}
+
+[data-theme="light"] .theme-icon-moon {
+    color: #b79ce6;
+    transform: scale(1);
+    filter: none;
+    opacity: 0.9;
+}
+
+/* Tema Escuro: Sol ameixa apagado + Lua roxa brilhante */
+[data-theme="dark"] .theme-icon-sun {
+    color: #824279;
+    transform: scale(1);
+    filter: none;
+    opacity: 0.85;
+}
+
+[data-theme="dark"] .theme-icon-moon {
+    color: #9333ea;
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 7px rgba(147, 51, 234, 0.75));
+}
+
+.theme-toggle-btn {
+    position: relative;
+    width: 52px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: #8041D9;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.38);
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.theme-toggle-btn::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 27px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+    transition: left 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme="light"] .theme-toggle-btn {
+    background: #F277D1;
+    box-shadow: inset 0 2px 4px rgba(150, 42, 122, 0.28);
+}
+
+[data-theme="light"] .theme-toggle-btn::after {
+    left: 3px;
+}
+
+/* ==========================================================================
+   CARDS DE PROJETO, EVIDÊNCIAS E VAGAS COMPATÍVEIS
+   ========================================================================== */
+.develas-card,
+.card {
+    background: var(--card-bg) !important;
+    backdrop-filter: blur(12px);
+    border-radius: 22px !important;
+    border: 1px solid var(--border-card) !important;
+    box-shadow: var(--shadow-card);
+    color: var(--text-main) !important;
+    overflow: hidden;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.develas-card-hover:hover,
+.card-projeto:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--accent-lime) !important;
+}
+
+.card-img-top {
+    border-bottom: 1px solid var(--border-card);
+}
+
+/* Lista de Evidências (Academia) */
+.list-group-item {
+    background: var(--card-bg) !important;
+    color: var(--text-main) !important;
+    border-color: var(--border-card) !important;
+}
+
+/* Textos secundários compatíveis com ambos os temas */
+.text-secondary,
+.text-develas-sec {
+    color: var(--text-secondary) !important;
+}
+
+.text-develas-main {
+    color: var(--text-main) !important;
+}
+
+.text-develas-lime {
+    color: var(--accent-lime) !important;
+}
+
+.text-develas-pink {
+    color: var(--accent-pink) !important;
+}
+
+.font-mono-tech {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.perfil-titulo-grad {
+    background: var(--profile-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+}
+
+/* ==========================================================================
+   BOTÕES, FILTROS POR SKILL E BADGES
+   ========================================================================== */
+.btn-develas-pill {
+    background: var(--btn-bg);
+    color: var(--btn-text) !important;
+    border: 1.5px solid var(--btn-border);
+    border-radius: 999px;
+    font-weight: 700;
+    padding: 8px 20px;
+    backdrop-filter: blur(8px);
+    box-shadow: var(--btn-shadow);
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-develas-pill:hover {
+    transform: translateY(-2px);
+    background: var(--btn-bg-hover);
+    box-shadow: var(--btn-shadow-hover);
+}
+
+.btn-develas-danger {
+    background: var(--badge-danger-bg);
+    color: var(--badge-danger-text) !important;
+    border: 1px solid var(--badge-danger-border);
+    border-radius: 999px;
+    font-weight: 700;
+    padding: 6px 16px;
+}
+
+.btn-develas-danger:hover {
+    filter: brightness(1.1);
+}
+
+.filter-pill-btn {
+    background: var(--chip-bg);
+    color: var(--chip-text);
+    border: 1px solid var(--chip-border);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 6px 16px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.filter-pill-btn:hover {
+    border-color: var(--accent-pink);
+    color: var(--text-main);
+}
+
+.filter-pill-btn.active {
+    background: var(--btn-bg-hover);
+    color: var(--btn-text);
+    border: 1.5px solid var(--btn-border);
+    box-shadow: var(--btn-shadow);
+}
+
+.badge-skill {
+    background: var(--badge-skill-bg);
+    color: var(--badge-skill-text);
+    border: 1px solid var(--badge-skill-border);
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.74rem;
+    padding: 5px 11px;
+}
+
+.badge-xp,
+.badge-compat {
+    background: var(--badge-xp-bg);
+    color: var(--badge-xp-text);
+    border: 1px solid var(--badge-xp-border);
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 0.74rem;
+    padding: 5px 11px;
+}
+
+/* ==========================================================================
+   FORMULÁRIOS (form_projeto, login, cadastro e vincular_evidencia)
+   ========================================================================== */
+.form-control,
+.form-select {
+    background-color: var(--chip-bg) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-card) !important;
+    border-radius: 14px;
+    padding: 10px 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--accent-lime) !important;
+    box-shadow: 0 0 0 0.2rem rgba(159, 242, 75, 0.20) !important;
+}
+
+[data-theme="light"] .form-control:focus,
+[data-theme="light"] .form-select:focus {
+    border-color: var(--accent-pink) !important;
+    box-shadow: 0 0 0 0.2rem rgba(242, 5, 135, 0.18) !important;
+}
+
+label {
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+/* ==========================================================================
+   AVISOS (partials/avisos.html) E RODAPÉ
+   ========================================================================== */
+.alert {
+    border-radius: 16px;
+    border: 1px solid var(--border-card);
+    backdrop-filter: blur(8px);
+}
+
+.develas-footer {
+    background: var(--nav-bg);
+    border-top: 1px solid var(--nav-border);
+    color: var(--text-secondary);
+}

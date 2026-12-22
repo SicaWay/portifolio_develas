@@ -1,0 +1,48 @@
+{% extends "projetos/base.html" %}
+{% block content %}
+  <a href="{% url 'projetos:vitrine' %}" class="small text-decoration-none">← Voltar à vitrine</a>
+  <div class="card p-4 mt-2 shadow-sm">
+    <h1 class="h3">{{ projeto.titulo }}</h1>
+    <p class="text-secondary mb-2">Por {{ projeto.perfil.nome_exibicao }}</p>
+    {% if projeto.imagem %}
+      <img src="{{ projeto.imagem.url }}" alt="{{ projeto.titulo }}"
+           class="img-fluid rounded mb-3" style="max-height: 320px; object-fit: cover;">
+    {% endif %}
+    <p>{{ projeto.resumo }}</p>
+    {% if projeto.descricao %}<p>{{ projeto.descricao|linebreaksbr }}</p>{% endif %}
+    <div class="mb-3">
+      {% for skill in projeto.skills.all %}
+        <span class="badge text-bg-secondary">{{ skill.nome }}</span>
+      {% endfor %}
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      {% if projeto.repositorio_url %}
+        <a class="btn btn-sm btn-dark" href="{{ projeto.repositorio_url }}" target="_blank" rel="noopener">
+          Repositório
+        </a>
+      {% endif %}
+      {% if projeto.deploy_url %}
+        <a class="btn btn-sm btn-outline-dark" href="{{ projeto.deploy_url }}" target="_blank" rel="noopener">
+          Ver no ar
+        </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <section class="mt-4">
+    <h2 class="h5">Evidências da Academia vinculadas</h2>
+    <ul class="list-group">
+      {% for ev in projeto.evidencias.all %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>{{ ev.missao_titulo }}</strong>
+            {% if ev.trilha_nome %}<span class="text-secondary small"> · {{ ev.trilha_nome }}</span>{% endif %}
+          </div>
+          <span class="badge text-bg-primary">{{ ev.xp_ganho }} XP</span>
+        </li>
+      {% empty %}
+        <li class="list-group-item text-secondary">Nenhuma evidência vinculada a este projeto.</li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}
