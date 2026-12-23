@@ -9,4 +9,5 @@ urlpatterns = [
     path("meu-portfolio/", views.meu_portfolio, name="meu_portfolio"),
     path("meu-portfolio/novo/", views.criar_projeto, name="criar_projeto"),
     path("meu-portfolio/<int:pk>/editar/", views.editar_projeto, name="editar_projeto"),
+    path("meu-portfolio/sincronizar-academia/", views.sincronizar_academia, name="sincronizar_academia"),
 ]

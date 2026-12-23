@@ -10,6 +10,10 @@
         </div>
       </div>
       <div class="d-flex flex-wrap gap-2">
+        <form method="post" action="{% url 'projetos:sincronizar_academia' %}" class="m-0">
+          {% csrf_token %}
+          <button type="submit" class="filter-pill-btn small">Sincronizar Academia</button>
+        </form>
         <a class="btn-develas-pill small" href="{% url 'projetos:criar_projeto' %}">+ Novo projeto</a>
       </div>
     </div>
@@ -34,4 +38,26 @@
       </div>
     {% endfor %}
   </div>
+
+  <h2 class="h5 fw-bold mb-3">Evidências sincronizadas</h2>
+  <ul class="list-group rounded-4 overflow-hidden">
+    {% for ev in perfil.evidencias.all %}
+      <li class="list-group-item p-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <div>
+            <strong>{{ ev.missao_titulo }}</strong>
+            {% if ev.trilha_nome %}<span class="small text-develas-sec"> · {{ ev.trilha_nome }}</span>{% endif %}
+            <span class="badge-xp ms-2">{{ ev.xp_ganho }} XP</span>
+          </div>
+          {% if ev.resposta_ou_link %}
+            <a class="filter-pill-btn small" href="{{ ev.resposta_ou_link }}" target="_blank" rel="noopener">
+              Ver entrega →
+            </a>
+          {% endif %}
+        </div>
+      </li>
+    {% empty %}
+      <li class="list-group-item text-develas-sec p-3">Nenhuma evidência importada ainda.</li>
+    {% endfor %}
+  </ul>
 {% endblock %}

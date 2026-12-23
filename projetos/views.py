@@ -3,8 +3,10 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
 from .forms import ProjetoForm
 from .models import PerfilDev, Projeto, Skill
+from .servicos_academia import sincronizar_perfil_com_academia
 
 
 def _obter_perfil(usuario):
@@ -108,3 +110,16 @@ def editar_projeto(request, pk):
         "projetos/form_projeto.html",
         {"form": form, "modo": "editar", "projeto": projeto},
     )
+
+
+@login_required
+@require_POST
+def sincronizar_academia(request):
+    perfil = _obter_perfil(request.user)
+    resultado = sincronizar_perfil_com_academia(perfil)
+    origem_texto = "Academia (8002)" if resultado["origem"] == "academia" else "fallback local"
+    messages.success(
+        request,
+        f"Sincronizado via {origem_texto}: {resultado['importadas']} nova(s) evidência(s).",
+    )
+    return redirect("projetos:meu_portfolio")

@@ -143,3 +143,7 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+# Integração com a Academia DevElas (Etapa 3)
+ACADEMIA_BASE_URL = os.getenv("ACADEMIA_BASE_URL", "http://127.0.0.1:8002")
+ACADEMIA_TIMEOUT_SEGUNDOS = int(os.getenv("ACADEMIA_TIMEOUT_SEGUNDOS", "3"))

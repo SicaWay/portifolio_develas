@@ -1,0 +1,17 @@
+{
+  "username": "ana",
+  "xp_total": 130,
+  "nivel": {"nome": "Aprendiz", "emoji": "🔧"},
+  "medalhas_conquistadas": ["Boas-vindas", "Primeiros passos", "Pegando o ritmo", "Pythonista"],
+  "conclusoes": [
+    {
+      "id": 101,
+      "missao": "Olá, variáveis",
+      "trilha": "Python de bolso",
+      "skill": "Python",
+      "xp": 10,
+      "resposta": "https://github.com/ana/estudos/blob/main/ola.py",
+      "concluida_em": "2026-12-16T01:55:00-03:00"
+    }
+  ]
+}
