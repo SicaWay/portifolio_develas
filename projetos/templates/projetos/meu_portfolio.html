@@ -1,0 +1,37 @@
+{% extends "projetos/base.html" %}
+{% block content %}
+  <div class="card p-4 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <h1 class="h2 mb-1 perfil-titulo-grad">{{ perfil.nome_exibicao }}</h1>
+        <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+          <span class="badge-skill">{{ perfil.nivel_sincronizado|default:"Nível não sincronizado" }}</span>
+          <span class="badge-xp">{{ perfil.xp_sincronizado }} XP</span>
+        </div>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn-develas-pill small" href="{% url 'projetos:criar_projeto' %}">+ Novo projeto</a>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="h5 fw-bold mb-3">Meus projetos</h2>
+  <div class="row g-3 mb-5">
+    {% for projeto in projetos %}
+      <div class="col-md-6">
+        <div class="card card-projeto h-100 p-4">
+          <h3 class="h6 fw-bold mb-1">{{ projeto.titulo }}</h3>
+          <p class="small text-develas-sec mb-3">{{ projeto.resumo }}</p>
+          <div class="d-flex flex-wrap gap-2 mt-auto">
+            <a class="filter-pill-btn small" href="{% url 'projetos:detalhe' projeto.pk %}">Ver</a>
+            <a class="btn-develas-pill small" href="{% url 'projetos:editar_projeto' projeto.pk %}">Editar</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <div class="card p-4 text-develas-sec">Você ainda não publicou projetos.</div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

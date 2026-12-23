@@ -1,5 +1,32 @@
-from django.shortcuts import get_object_or_404, render
-from .models import Projeto, Skill
+from django.contrib import messages
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import UserCreationForm
+from django.shortcuts import get_object_or_404, redirect, render
+from .forms import ProjetoForm
+from .models import PerfilDev, Projeto, Skill
+
+
+def _obter_perfil(usuario):
+    perfil, _ = PerfilDev.objects.get_or_create(
+        usuario=usuario,
+        defaults={"nome_exibicao": usuario.get_full_name() or usuario.username},
+    )
+    return perfil
+
+
+def cadastro(request):
+    if request.method == "POST":
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            usuaria = form.save()
+            _obter_perfil(usuaria)
+            login(request, usuaria)
+            messages.success(request, "Conta criada! Bem-vinda ao seu portfólio.")
+            return redirect("projetos:meu_portfolio")
+    else:
+        form = UserCreationForm()
+    return render(request, "registration/cadastro.html", {"form": form})
 
 
 def vitrine(request):
@@ -24,10 +51,60 @@ def detalhe_projeto(request, pk):
         Projeto.objects.select_related("perfil").prefetch_related("skills", "evidencias"),
         pk=pk,
     )
+    return render(request, "projetos/detalhe.html", {"projeto": projeto})
+
+
+@login_required
+def meu_portfolio(request):
+    perfil = _obter_perfil(request.user)
+    projetos = perfil.projetos.prefetch_related("skills")
     return render(
         request,
-        "projetos/detalhe.html",
+        "projetos/meu_portfolio.html",
         {
-            "projeto": projeto,
+            "perfil": perfil,
+            "projetos": projetos,
         },
+    )
+
+
+@login_required
+def criar_projeto(request):
+    perfil = _obter_perfil(request.user)
+    if request.method == "POST":
+        form = ProjetoForm(request.POST, request.FILES)
+        if form.is_valid():
+            projeto = form.save(commit=False)
+            projeto.perfil = perfil
+            projeto.save()
+            form.save_m2m()
+            messages.success(request, f"Projeto '{projeto.titulo}' publicado.")
+            return redirect("projetos:meu_portfolio")
+        messages.error(request, "Revise os campos obrigatórios antes de guardar.")
+    else:
+        form = ProjetoForm()
+    return render(
+        request,
+        "projetos/form_projeto.html",
+        {"form": form, "modo": "novo"},
+    )
+
+
+@login_required
+def editar_projeto(request, pk):
+    perfil = _obter_perfil(request.user)
+    projeto = get_object_or_404(Projeto, pk=pk, perfil=perfil)
+    if request.method == "POST":
+        form = ProjetoForm(request.POST, request.FILES, instance=projeto)
+        if form.is_valid():
+            projeto = form.save()
+            messages.success(request, f"Projeto '{projeto.titulo}' atualizado.")
+            return redirect("projetos:meu_portfolio")
+        messages.error(request, "Não foi possível guardar as alterações.")
+    else:
+        form = ProjetoForm(instance=projeto)
+    return render(
+        request,
+        "projetos/form_projeto.html",
+        {"form": form, "modo": "editar", "projeto": projeto},
     )

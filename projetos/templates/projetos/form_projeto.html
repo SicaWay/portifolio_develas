@@ -1,0 +1,12 @@
+{% extends "projetos/base.html" %}
+{% block content %}
+  <h1 class="h3 mb-3">{% if modo == "editar" %}Editar projeto{% else %}Novo projeto{% endif %}</h1>
+  <form method="post" enctype="multipart/form-data" class="card p-4 shadow-sm">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="d-flex gap-2 mt-2">
+      <button type="submit" class="btn-develas-pill">Guardar</button>
+      <a href="{% url 'projetos:meu_portfolio' %}" class="filter-pill-btn">Cancelar</a>
+    </div>
+  </form>
+{% endblock %}
