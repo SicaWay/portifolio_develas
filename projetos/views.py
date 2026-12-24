@@ -4,7 +4,9 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
+from .compatibilidade import compatibilidade
 from .forms import ProjetoForm
+from .integracao_develas import buscar_vagas_abertas
 from .models import PerfilDev, Projeto, Skill
 from .servicos_academia import sincronizar_perfil_com_academia
 
@@ -53,7 +55,32 @@ def detalhe_projeto(request, pk):
         Projeto.objects.select_related("perfil").prefetch_related("skills", "evidencias"),
         pk=pk,
     )
-    return render(request, "projetos/detalhe.html", {"projeto": projeto})
+    minhas_skills = [skill.nome for skill in projeto.skills.all()]
+    vagas_raw, origem_vagas = buscar_vagas_abertas()
+    vagas_compativeis = []
+    for vaga in vagas_raw:
+        skills_vaga = vaga.get("skills", [])
+        percentual = compatibilidade(skills_vaga, minhas_skills)
+        vagas_compativeis.append(
+            {
+                "id": vaga.get("id"),
+                "titulo": vaga.get("titulo", "Vaga"),
+                "empresa": vaga.get("empresa", ""),
+                "modalidade": vaga.get("modalidade", ""),
+                "skills": skills_vaga,
+                "compatibilidade": percentual,
+            }
+        )
+    vagas_compativeis.sort(key=lambda item: item["compatibilidade"], reverse=True)
+    return render(
+        request,
+        "projetos/detalhe.html",
+        {
+            "projeto": projeto,
+            "vagas_compativeis": vagas_compativeis,
+            "origem_vagas": origem_vagas,
+        },
+    )
 
 
 @login_required

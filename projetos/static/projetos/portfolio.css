@@ -44,8 +44,8 @@
 
     /* --- Botões de filtro por Skill ("Todas", "Python", etc.) --- */
     --chip-bg: rgba(34, 13, 68, 0.82);
-    --chip-text: #D4C2E8;
-    --chip-border: rgba(242, 119, 209, 0.30);
+    --chip-text: #FDF9FF;
+    --chip-border: rgba(242, 119, 209, 0.55);
 
     /* --- Badges (Skills, XP, Fonte e Compatibilidade) --- */
     --badge-skill-bg: rgba(242, 119, 209, 0.16);
@@ -422,4 +422,76 @@ label {
     background: var(--nav-bg);
     border-top: 1px solid var(--nav-border);
     color: var(--text-secondary);
+}
+
+/* Padronização e alinhamento de todos os formulários do Django ({{ form.as_p }}) */
+form p {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+form p label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+form p input[type="text"],
+form p input[type="password"],
+form p input[type="email"],
+form p input[type="url"],
+form p input[type="number"],
+form p textarea,
+form p select {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border-radius: 14px;
+  border: 1.5px solid #c084fc;
+  background-color: #ffffff;
+  color: #200940;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+form p input:focus,
+form p textarea:focus,
+form p select:focus {
+  border-color: #ff7cbc;
+  box-shadow: 0 0 0 3px rgba(255, 124, 188, 0.25);
+}
+
+/* Ajuste para o tema escuro */
+[data-theme="dark"] form p input[type="text"],
+[data-theme="dark"] form p input[type="password"],
+[data-theme="dark"] form p input[type="email"],
+[data-theme="dark"] form p input[type="url"],
+[data-theme="dark"] form p input[type="number"],
+[data-theme="dark"] form p textarea,
+[data-theme="dark"] form p select {
+  background-color: #1e0b36;
+  border-color: #a56da6;
+  color: #ffffff;
+}
+
+/* Checkboxes de Skills no formulário de projeto */
+#id_skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.2rem;
+    padding: 0.75rem 1rem;
+    border-radius: 14px;
+    border: 1.5px solid var(--border-card);
+    background-color: var(--chip-bg);
+}
+
+#id_skills label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    margin-bottom: 0;
+    cursor: pointer;
 }

@@ -22,6 +22,5 @@ class ProjetoForm(forms.ModelForm):
             "repositorio_url": forms.URLInput(attrs={"class": "form-control"}),
             "deploy_url": forms.URLInput(attrs={"class": "form-control"}),
             "imagem": forms.ClearableFileInput(attrs={"class": "form-control"}),
-            "skills": forms.SelectMultiple(attrs={"class": "form-select"}),
+            "skills": forms.CheckboxSelectMultiple(),
         }
-        

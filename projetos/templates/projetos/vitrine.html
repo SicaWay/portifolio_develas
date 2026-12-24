@@ -3,10 +3,10 @@
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <h1 class="h3 mb-0">Vitrine de Projetos</h1>
     <div class="d-flex flex-wrap gap-2">
-      <a class="btn btn-sm {% if not skill_ativa %}btn-dark{% else %}btn-outline-dark{% endif %}"
+      <a class="filter-pill-btn {% if not skill_ativa %}active{% endif %}"
          href="{% url 'projetos:vitrine' %}">Todas</a>
       {% for skill in skills %}
-        <a class="btn btn-sm {% if skill_ativa == skill.slug %}btn-dark{% else %}btn-outline-dark{% endif %}"
+        <a class="filter-pill-btn {% if skill_ativa == skill.slug %}active{% endif %}"
            href="?skill={{ skill.slug }}">{{ skill.nome }}</a>
       {% endfor %}
     </div>
@@ -14,7 +14,7 @@
   <div class="row g-3">
     {% for projeto in projetos %}
       <div class="col-md-6 col-lg-4">
-        <div class="card h-100 shadow-sm">
+        <div class="card card-projeto h-100 shadow-sm">
           {% if projeto.imagem %}
             <img src="{{ projeto.imagem.url }}" class="card-img-top" alt="{{ projeto.titulo }}"
                  style="height: 180px; object-fit: cover;">
@@ -24,12 +24,12 @@
             <p class="small text-secondary mb-2">{{ projeto.perfil.nome_exibicao }}</p>
             <p class="card-text small">{{ projeto.resumo }}</p>
             <div class="mt-auto">
-              <div class="mb-2">
+              <div class="mb-2 d-flex flex-wrap gap-1">
                 {% for skill in projeto.skills.all %}
-                  <span class="badge text-bg-secondary">{{ skill.nome }}</span>
+                  <span class="badge-skill">{{ skill.nome }}</span>
                 {% endfor %}
               </div>
-              <a href="{% url 'projetos:detalhe' projeto.pk %}" class="btn btn-sm btn-outline-primary">
+              <a href="{% url 'projetos:detalhe' projeto.pk %}" class="btn-develas-pill d-inline-block mt-1 small">
                 Ver detalhes →
               </a>
             </div>

@@ -45,4 +45,38 @@
       {% endfor %}
     </ul>
   </section>
+
+  <section class="mt-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <h2 class="h5 fw-bold mb-0">Vagas compatíveis na DevElas</h2>
+      <span class="badge-skill">
+        Fonte: {% if origem_vagas == "develas" %}DevElas (8000){% else %}Fallback local{% endif %}
+      </span>
+    </div>
+    {% if vagas_compativeis %}
+      <div class="row g-3">
+        {% for vaga in vagas_compativeis %}
+          <div class="col-md-6">
+            <div class="card card-projeto h-100 p-4">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <div>
+                  <h3 class="h6 fw-bold mb-1">{{ vaga.titulo }}</h3>
+                  <p class="small text-develas-sec mb-0">
+                    {{ vaga.empresa }}{% if vaga.modalidade %} · {{ vaga.modalidade }}{% endif %}
+                  </p>
+                </div>
+                <span class="badge-xp">{{ vaga.compatibilidade }}% match</span>
+              </div>
+              <p class="small mb-3">Skills: {{ vaga.skills|join:", " }}</p>
+              <a class="filter-pill-btn small mt-auto align-self-start" href="http://127.0.0.1:8000/" target="_blank" rel="noopener">
+                Ver mural na DevElas →
+              </a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-develas-sec">Nenhuma vaga disponível no momento.</p>
+    {% endif %}
+  </section>
 {% endblock %}

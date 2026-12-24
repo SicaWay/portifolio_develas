@@ -37,13 +37,14 @@ ALLOWED_HOSTS = [
 # Application definition
 
 INSTALLED_APPS = [
+    'projetos',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'projetos',
+    
 ]
 
 MIDDLEWARE = [
@@ -147,3 +148,7 @@ MAILERS = {
 # Integração com a Academia DevElas (Etapa 3)
 ACADEMIA_BASE_URL = os.getenv("ACADEMIA_BASE_URL", "http://127.0.0.1:8002")
 ACADEMIA_TIMEOUT_SEGUNDOS = int(os.getenv("ACADEMIA_TIMEOUT_SEGUNDOS", "3"))
+
+# Integração com a DevElas (Etapa 4)
+DEVELAS_BASE_URL = os.getenv("DEVELAS_BASE_URL", "http://127.0.0.1:8000")
+DEVELAS_TIMEOUT_SEGUNDOS = int(os.getenv("DEVELAS_TIMEOUT_SEGUNDOS", "3"))

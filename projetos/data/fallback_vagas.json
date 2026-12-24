@@ -1,0 +1,18 @@
+{
+  "vagas": [
+    {
+      "id": 12,
+      "titulo": "Python Jr (Django)",
+      "empresa": "Empresa Exemplo",
+      "modalidade": "Remoto",
+      "skills": ["Python", "Django", "SQL", "Git"]
+    },
+    {
+      "id": 15,
+      "titulo": "Dados e SQL Jr",
+      "empresa": "Coletivo Dados",
+      "modalidade": "Híbrido",
+      "skills": ["SQL", "Python"]
+    }
+  ]
+}
