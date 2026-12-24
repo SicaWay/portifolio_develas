@@ -116,6 +116,24 @@ body {
     display: block;
 }
 
+/* --- Badge "PAINEL" igual ao "COORDENAÇÃO" --- */
+.admin-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 18px;
+    border: 1.5px solid var(--accent);
+    border-radius: 999px;
+    background-color: var(--button-bg);
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1;
+    white-space: nowrap;
+}
+
 /* --- Tela de Login do Admin --- */
 body.login #container {
     background: var(--darkened-bg) !important;
@@ -130,6 +148,7 @@ body.login #header {
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: 14px;
     padding: 18px 20px !important;
 }
 

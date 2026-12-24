@@ -7,7 +7,7 @@ from django.views.decorators.http import require_POST
 from .compatibilidade import compatibilidade
 from .forms import ProjetoForm
 from .integracao_develas import buscar_vagas_abertas
-from .models import PerfilDev, Projeto, Skill
+from .models import EvidenciaMissao, PerfilDev, Projeto, Skill
 from .servicos_academia import sincronizar_perfil_com_academia
 
 
@@ -136,6 +136,47 @@ def editar_projeto(request, pk):
         request,
         "projetos/form_projeto.html",
         {"form": form, "modo": "editar", "projeto": projeto},
+    )
+
+
+@login_required
+@require_POST
+def excluir_projeto(request, pk):
+    perfil = _obter_perfil(request.user)
+    projeto = get_object_or_404(Projeto, pk=pk, perfil=perfil)
+    titulo = projeto.titulo
+    projeto.delete()
+    messages.success(request, f"Projeto '{titulo}' removido.")
+    return redirect("projetos:meu_portfolio")
+
+
+@login_required
+@require_POST
+def vincular_evidencia(request, evidencia_id):
+    perfil = _obter_perfil(request.user)
+    evidencia = get_object_or_404(EvidenciaMissao, pk=evidencia_id, perfil=perfil)
+    projeto_id = request.POST.get("projeto_id")
+    if projeto_id:
+        projeto = get_object_or_404(Projeto, pk=projeto_id, perfil=perfil)
+        evidencia.projeto = projeto
+    else:
+        evidencia.projeto = None
+    evidencia.save(update_fields=["projeto"])
+    messages.success(request, "Vínculo da evidência atualizado.")
+    return redirect("projetos:meu_portfolio")
+
+
+def perfil_publico(request, username):
+    perfil = get_object_or_404(
+        PerfilDev.objects.select_related("usuario").prefetch_related(
+            "projetos__skills", "evidencias"
+        ),
+        usuario__username=username,
+    )
+    return render(
+        request,
+        "projetos/perfil_publico.html",
+        {"perfil": perfil, "projetos": perfil.projetos.all()},
     )
 
 

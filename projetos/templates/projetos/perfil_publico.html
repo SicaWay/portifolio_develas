@@ -1,0 +1,26 @@
+{% extends "projetos/base.html" %}
+{% block content %}
+  <h1 class="h3 perfil-titulo-grad">{{ perfil.nome_exibicao }}</h1>
+  <p class="text-secondary">{{ perfil.nivel_sincronizado }} · {{ perfil.xp_sincronizado }} XP</p>
+  {% if perfil.bio %}<p>{{ perfil.bio }}</p>{% endif %}
+  <div class="row g-3 mt-2">
+    {% for projeto in projetos %}
+      <div class="col-md-6">
+        <div class="card card-projeto h-100 p-3">
+          <h2 class="h5">{{ projeto.titulo }}</h2>
+          <p class="small text-secondary">{{ projeto.resumo }}</p>
+          <div class="mb-2 d-flex flex-wrap gap-1">
+            {% for skill in projeto.skills.all %}
+              <span class="badge-skill">{{ skill.nome }}</span>
+            {% endfor %}
+          </div>
+          <a href="{% url 'projetos:detalhe' projeto.pk %}" class="btn-develas-pill d-inline-block mt-auto small">
+            Ver detalhes →
+          </a>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-secondary">Nenhum projeto publicado ainda.</p>
+    {% endfor %}
+  </div>
+{% endblock %}
