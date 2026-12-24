@@ -20,3 +20,4 @@ Na academia você estuda o que mercado de trabalho solicita e é pedido nas vaga
 
 - **Etapa 4:** Criação do fallback local em `projetos/data/fallback_vagas.json` e configuração de `DEVELAS_BASE_URL` e `DEVELAS_TIMEOUT_SEGUNDOS` em `settings.py`. Implementação de `projetos/compatibilidade.py` (normalização de skills e cálculo de % de match), `projetos/integracao_develas.py` (leitura da porta `8000` com fallback), atualização de `detalhe_projeto` em `views.py` para ordenar vagas por aderência e adição do bloco "Vagas compatíveis na DevElas" em `detalhe.html`.  *(Extra: configuração do tema personalizado no admin e inclusão da logo.)*
 
+- **Etapa 5:** Revisão e padronização do `.gitignore` (`venv/`, `db.sqlite3`, `__pycache__/`, `media/`, `.env`, `*.pyc`), criação do `.env.example`e geração do `requirements.txt`
